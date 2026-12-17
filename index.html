@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Nia ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffd1e3,#fce4ec,#ead7ff);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.page.active {
+    display: flex;
+}
+
+.box {
+    background: white;
+    padding: 35px 22px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 35px #d77ba655;
+}
+
+h1 {
+    color: #ed5797;
+    margin: 15px 0;
+}
+
+p {
+    color: #94617c;
+    line-height: 1.7;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    margin: 15px 5px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff5b9d;
+    color: white;
+}
+
+#no {
+    background: #888;
+    color: white;
+    position: relative;
+}
+
+.next {
+    background: #c77dce;
+    color: white;
+}
+
+.poetry {
+    color: #b04c80;
+    font-size: 18px;
+    line-height: 2;
+    margin: 25px 0;
+    font-style: italic;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    margin: 25px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.gojo {
+    display: none;
+    font-size: 110px;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+#loveMessage {
+    color: #ff3988;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.flower {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    animation: rain linear forwards;
+    z-index: 10;
+}
+
+@keyframes rain {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<div class="page active" id="first">
+
+    <div class="box">
+
+        <div class="heart">💗</div>
+
+        <h1>Hey Nia! 🌷</h1>
+
+        <p>I have something special to ask you...</p>
+
+        <h1>Do You Love Me? 🥺</h1>
+
+        <button id="yes" onclick="showPage('second')">
+            YES ❤️
+        </button>
+
+        <button id="no" onclick="runAway()">
+            NO 🙄
+        </button>
+
+        <p>Made with love, just for you 💕</p>
+
+    </div>
+
+</div>
+
+
+<!-- SECOND PAGE -->
+
+<div class="page" id="second">
+
+    <div class="box">
+
+        <div class="heart">🌸</div>
+
+        <h1>For You, Nia ❤️</h1>
+
+        <div class="poetry">
+
+            Teri hasi se meri subah ho jaaye,<br>
+            Teri khushi se har shaam saj jaaye.<br><br>
+
+            Tujhe chaand kahun toh bhi kam lage,<br>
+            Tu paas ho toh har lamha khaas lage.<br><br>
+
+            Na koi khwahish, na koi fariyaad hai,<br>
+            Bas teri muskurahat hi meri saugaat hai. 💗
+
+        </div>
+
+        <p>Wait... Your little surprise is here! 🎁</p>
+
+        <button class="next" onclick="showPage('third')">
+            OPEN SURPRISE 🎀
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- THIRD PAGE -->
+
+<div class="page" id="third">
+
+    <div class="box">
+
+        <h1>A Gift For Nia 🎀</h1>
+
+        <p>Click the gift to reveal your surprise!</p>
+
+        <div class="gift" id="gift" onclick="openGift()">
+            🎁
+        </div>
+
+        <div class="gojo" id="gojo">
+            🥰
+            <div style="font-size:60px">🤍</div>
+            <div style="font-size:45px">💙</div>
+        </div>
+
+        <div id="loveMessage"></div>
+
+        <p id="lastMessage"></p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// PAGE CHANGER
+
+function showPage(id) {
+
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+}
+
+
+// NO BUTTON
+
+function runAway() {
+
+    let button = document.getElementById('no');
+
+    button.style.position = 'fixed';
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 60);
+
+    button.style.left = x + 'px';
+    button.style.top = y + 'px';
+
+}
+
+
+// GIFT OPEN
+
+function openGift() {
+
+    let gift = document.getElementById('gift');
+
+    gift.style.display = 'none';
+
+    document.getElementById('gojo').style.display = 'block';
+
+    document.getElementById('loveMessage').innerHTML =
+        'I LOVE YOU NIA ❤️';
+
+    document.getElementById('lastMessage').innerHTML =
+        'You are my favourite person! 🌷';
+
+    // FLOWER ANIMATION
+
+    let flowers = ['🌸','🌹','🌷','🌺','💐','🌼','❤️'];
+
+    for(let i = 0; i < 100; i++) {
+
+        setTimeout(function() {
+
+            let flower = document.createElement('div');
+
+            flower.className = 'flower';
+
+            flower.innerHTML = flowers[
+                Math.floor(Math.random() * flowers.length)
+            ];
+
+            flower.style.left = Math.random() * 100 + 'vw';
+
+            flower.style.animationDuration =
+                (3 + Math.random() * 3) + 's';
+
+            flower.style.fontSize =
+                (20 + Math.random() * 20) + 'px';
+
+            document.body.appendChild(flower);
+
+            setTimeout(function() {
+                flower.remove();
+            }, 7000);
+
+        }, i * 80);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
